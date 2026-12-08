@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:men_store/core/theme/app_colors.dart';
+import 'package:men_store/core/theme/app_text_style.dart';
+import '../models/product_model.dart';
+import '../views/product_details_view.dart';
+
+class ProductCard extends StatelessWidget {
+  const ProductCard({
+    super.key,
+    required this.product,
+  });
+
+  final ProductModel product;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ProductDetailsView(
+              productModel: product,
+            ),
+          ),
+        );
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: Image.network(
+            product.images.first,
+            width: double.infinity,
+            fit: BoxFit.cover,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          product.title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextStyle.subtitle16.copyWith(color: AppColors.primary),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '\$ ${product.price}',
+          style: AppTextStyle.subtitle16,
+        ),
+      ],
+    ),);
+  }
+}
