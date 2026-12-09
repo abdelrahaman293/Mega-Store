@@ -26,6 +26,11 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
+        // A looping shimmer would keep pumpAndSettle from ever returning.
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: true),
+          child: child!,
+        ),
         home: Scaffold(
           body: Center(
             child: SizedBox(

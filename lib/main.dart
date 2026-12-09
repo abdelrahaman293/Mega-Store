@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:men_store/core/theme/app_theme.dart';
 import 'package:men_store/features/splash/presentation/views/splash_view.dart';
 
 import 'features/auth/login/views/login_view.dart';
@@ -16,10 +17,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Men Store',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light,
       home: const SplashView(),
     );
   }

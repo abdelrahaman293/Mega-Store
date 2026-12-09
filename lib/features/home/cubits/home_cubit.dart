@@ -5,13 +5,15 @@ import 'package:men_store/features/home/models/product_model.dart';
 part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit() : super(HomeInitial());
+  HomeCubit({Dio? dio})
+    : dio = dio ?? Dio(BaseOptions(baseUrl: 'https://dummyjson.com/')),
+      super(HomeInitial());
 
-  final Dio dio = Dio(
-    BaseOptions(
-      baseUrl: 'https://dummyjson.com/',
-    ),
-  );
+  final Dio dio;
+
+  String _categorySlug = 'all';
+
+  Future<void> retry() => getProductByCategory(_categorySlug);
 
   Future<void> getProducts() async {
     emit(HomeLoading());
@@ -41,6 +43,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   // مرر هنا category.slug (مثل 'mens-shirts' أو 'all')
   Future<void> getProductByCategory(String categorySlug) async {
+    _categorySlug = categorySlug;
     emit(HomeLoading());
     try {
       final Response response;

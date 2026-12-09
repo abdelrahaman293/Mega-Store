@@ -11,6 +11,14 @@ class ProductsGrid extends StatelessWidget {
 
   final List<ProductModel> products;
 
+  /// Shared with the loading shimmer so both lay out identically.
+  static const gridDelegate = SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 2,
+    crossAxisSpacing: 20,
+    mainAxisSpacing: 24,
+    childAspectRatio: .63,
+  );
+
   @override
   Widget build(BuildContext context) {
     return SliverGrid(
@@ -20,12 +28,7 @@ class ProductsGrid extends StatelessWidget {
         ),
         childCount: products.length,
       ),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 20,
-        mainAxisSpacing: 24,
-        childAspectRatio: .63,
-      ),
+      gridDelegate: gridDelegate,
     );
   }
 }

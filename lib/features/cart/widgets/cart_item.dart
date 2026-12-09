@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:men_store/core/theme/app_colors.dart';
+import 'package:men_store/core/widgets/app_network_image.dart';
 
 import '../../../../core/theme/app_text_style.dart';
 import 'quantity_selector.dart';
@@ -41,20 +42,13 @@ class CartItem extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
+          SizedBox(
             width: 88,
             height: 88,
-            decoration: BoxDecoration(
-              color: const Color(0xffF7F7F7),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.network(
-                image,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const Icon(Icons.image),
-              )
+            child: AppNetworkImage(
+              url: image,
+              radius: 10,
+              semanticLabel: title,
             ),
           ),
 

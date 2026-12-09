@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:men_store/core/constants/hero_tags.dart';
 import 'package:men_store/core/theme/app_colors.dart';
 import 'package:men_store/core/theme/app_text_style.dart';
+import 'package:men_store/core/widgets/app_network_image.dart';
 import 'package:men_store/core/widgets/hero_text.dart';
 import '../models/product_model.dart';
 import '../views/product_details_view.dart';
@@ -16,7 +17,8 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
       onTap: () {
         Navigator.push(
           context,
@@ -30,15 +32,13 @@ class ProductCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Hero(
-          tag: HeroTags.productImage(product.id),
-          transitionOnUserGestures: true,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: Image.network(
-              product.images.first,
-              width: double.infinity,
-              fit: BoxFit.cover,
+        Expanded(
+          child: Hero(
+            tag: HeroTags.productImage(product.id),
+            transitionOnUserGestures: true,
+            child: AppNetworkImage(
+              url: product.images.firstOrNull ?? '',
+              semanticLabel: product.title,
             ),
           ),
         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:men_store/core/theme/app_colors.dart';
 import '../models/chat_message_model.dart';
 
 class MessageBubble extends StatelessWidget {
@@ -25,8 +26,8 @@ class MessageBubble extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: message.isUser
-              ? Colors.blue
-              : Colors.grey.shade300,
+              ? AppColors.primaryBlue
+              : AppColors.surface,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Text(

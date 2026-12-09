@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/theme/app_text_style.dart';
+import '../../../core/widgets/app_state_view.dart';
 import '../cubits/categories_cubit.dart';
 import '../cubits/home_cubit.dart';
 import '../widgets/categories_list.dart';
@@ -48,7 +49,17 @@ class HomeViewBody extends StatelessWidget {
 
               if (state is CategoriesFailure) {
                 return SliverToBoxAdapter(
-                  child: Text(state.errMessage),
+                  child: Row(
+                    children: [
+                      const Expanded(child: Text("Couldn't load categories.")),
+                      TextButton(
+                        onPressed: context
+                            .read<CategoriesCubit>()
+                            .getCategories,
+                        child: const Text('Try again'),
+                      ),
+                    ],
+                  ),
                 );
               }
 
@@ -76,13 +87,26 @@ class HomeViewBody extends StatelessWidget {
           BlocBuilder<HomeCubit, HomeState>(
             builder: (context, state) {
               if (state is HomeLoading) {
-                return ProductsGridShimmer();
+                return const ProductsGridShimmer();
               }
 
               if (state is HomeFailure) {
                 return SliverFillRemaining(
-                  child: Center(
-                    child: Text(state.errMessage),
+                  hasScrollBody: false,
+                  child: AppStateView(
+                    icon: Icons.wifi_off_rounded,
+                    message: "Couldn't load products. Check your connection.",
+                    onAction: context.read<HomeCubit>().retry,
+                  ),
+                );
+              }
+
+              if (state is HomeSuccess && state.products.isEmpty) {
+                return const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: AppStateView(
+                    icon: Icons.inventory_2_outlined,
+                    message: 'No products in this category yet.',
                   ),
                 );
               }

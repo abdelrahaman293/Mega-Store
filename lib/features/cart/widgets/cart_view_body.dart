@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:men_store/core/theme/app_colors.dart';
+import 'package:men_store/core/widgets/app_state_view.dart';
 import 'package:men_store/features/home/views/home_view.dart';
 
 import '../../main_nav_bar/bottom_nav_bar.dart';
@@ -131,7 +132,18 @@ class CartViewBody extends StatelessWidget {
           }
 
           if (state is CartFailure) {
-            return Center(child: Text(state.errMessage));
+            return AppStateView(
+              icon: Icons.wifi_off_rounded,
+              message: "Couldn't load your cart.",
+              onAction: context.read<CartCubit>().getCart,
+            );
+          }
+
+          if (state is CartSuccess && state.cart.products.isEmpty) {
+            return const AppStateView(
+              icon: Icons.shopping_cart_outlined,
+              message: 'Your cart is empty.',
+            );
           }
 
           if (state is CartSuccess) {

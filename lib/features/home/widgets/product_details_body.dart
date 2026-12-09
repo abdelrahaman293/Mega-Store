@@ -3,6 +3,7 @@ import 'package:men_store/core/constants/hero_tags.dart';
 import 'package:men_store/core/theme/app_colors.dart';
 import 'package:men_store/core/theme/app_text_style.dart';
 import 'package:men_store/core/widgets/app_button.dart';
+import 'package:men_store/core/widgets/app_network_image.dart';
 import 'package:men_store/core/widgets/hero_text.dart';
 import 'package:men_store/features/home/models/product_model.dart';
 
@@ -27,9 +28,9 @@ class ProductDetailsBody extends StatelessWidget {
                   child: Hero(
                     tag: HeroTags.productImage(productModel.id),
                     transitionOnUserGestures: true,
-                    child: Image.network(
-                      productModel.images.first,
-                      fit: BoxFit.contain,
+                    child: AppNetworkImage(
+                      url: productModel.images.firstOrNull ?? '',
+                      semanticLabel: productModel.title,
                     ),
                   ),
                 ),

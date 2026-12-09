@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:men_store/core/theme/app_colors.dart';
 import 'package:men_store/features/chat_bot/cubit/chat_bot_cubit.dart';
 import 'package:men_store/features/chat_bot/views/chat_bot_view.dart';
 
@@ -19,6 +20,9 @@ class HomeView extends StatelessWidget {
       ],
       child: Scaffold(
         floatingActionButton: FloatingActionButton(
+          tooltip: 'Chat with our assistant',
+          backgroundColor: AppColors.primaryBlue,
+          foregroundColor: Colors.white,
           onPressed: () {
             Navigator.push(
               context,
@@ -32,6 +36,7 @@ class HomeView extends StatelessWidget {
               ),
             );
           },
+          child: const Icon(Icons.chat_bubble_outline),
         ),
 
         backgroundColor: Colors.white,
