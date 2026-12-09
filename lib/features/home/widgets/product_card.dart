@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:men_store/core/constants/hero_tags.dart';
 import 'package:men_store/core/theme/app_colors.dart';
 import 'package:men_store/core/theme/app_text_style.dart';
+import 'package:men_store/core/widgets/hero_text.dart';
 import '../models/product_model.dart';
 import '../views/product_details_view.dart';
 
@@ -28,12 +30,16 @@ class ProductCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: Image.network(
-            product.images.first,
-            width: double.infinity,
-            fit: BoxFit.cover,
+        Hero(
+          tag: HeroTags.productImage(product.id),
+          transitionOnUserGestures: true,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Image.network(
+              product.images.first,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
           ),
         ),
         const SizedBox(height: 12),
@@ -44,8 +50,9 @@ class ProductCard extends StatelessWidget {
           style: AppTextStyle.subtitle16.copyWith(color: AppColors.primary),
         ),
         const SizedBox(height: 4),
-        Text(
-          '\$ ${product.price}',
+        HeroText(
+          tag: HeroTags.productPrice(product.id),
+          text: '\$ ${product.price}',
           style: AppTextStyle.subtitle16,
         ),
       ],

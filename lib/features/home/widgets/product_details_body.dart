@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:men_store/core/constants/hero_tags.dart';
 import 'package:men_store/core/theme/app_colors.dart';
 import 'package:men_store/core/theme/app_text_style.dart';
 import 'package:men_store/core/widgets/app_button.dart';
+import 'package:men_store/core/widgets/hero_text.dart';
 import 'package:men_store/features/home/models/product_model.dart';
 
 class ProductDetailsBody extends StatelessWidget {
@@ -19,11 +21,16 @@ class ProductDetailsBody extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Center(
-                  child: Image.network(
-                    productModel.images.first,
-                    height: 300,
-                    fit: BoxFit.contain,
+                SizedBox(
+                  width: double.infinity,
+                  height: 300,
+                  child: Hero(
+                    tag: HeroTags.productImage(productModel.id),
+                    transitionOnUserGestures: true,
+                    child: Image.network(
+                      productModel.images.first,
+                      fit: BoxFit.contain,
+                    ),
                   ),
                 ),
 
@@ -79,8 +86,9 @@ class ProductDetailsBody extends StatelessWidget {
                   children: [
                     Text('Price', style: AppTextStyle.subtitle16),
                     const SizedBox(height: 4),
-                    Text(
-                      '\$ ${productModel.price}',
+                    HeroText(
+                      tag: HeroTags.productPrice(productModel.id),
+                      text: '\$ ${productModel.price}',
                       style: AppTextStyle.title32.copyWith(fontSize: 24),
                     ),
                   ],

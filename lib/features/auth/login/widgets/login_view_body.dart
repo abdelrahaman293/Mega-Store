@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:men_store/core/constants/hero_tags.dart';
 import 'package:men_store/core/theme/app_colors.dart';
 import 'package:men_store/core/theme/app_text_style.dart';
 import 'package:men_store/core/widgets/app_button.dart';
@@ -96,15 +97,18 @@ class _LoginViewBodyState extends State<LoginViewBody> {
         
               const SizedBox(height: 55),
 
-              AppButton(
-                text: 'Sign in',
-                isLoading: state is LoginLoading,
-                onPressed: () {
-                  context.read<LoginCubit>().login(
-                    username: _emailController.text,
-                    password: _passwordController.text,
-                  );
-                },
+              Hero(
+                tag: HeroTags.primaryAction,
+                child: AppButton(
+                  text: 'Sign in',
+                  isLoading: state is LoginLoading,
+                  onPressed: () {
+                    context.read<LoginCubit>().login(
+                      username: _emailController.text,
+                      password: _passwordController.text,
+                    );
+                  },
+                ),
               ),
 
               Align(

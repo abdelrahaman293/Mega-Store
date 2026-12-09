@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:men_store/core/constants/hero_tags.dart';
 import 'package:men_store/core/theme/app_colors.dart';
 import 'package:men_store/core/theme/app_text_style.dart';
 import 'package:men_store/core/widgets/app_button.dart';
@@ -110,10 +111,13 @@ class _RegisterViewBodyState extends State<RegisterViewBody> {
             ),
             const SizedBox(height: 55),
 
-            AppButton(
-              text: 'Create Account',
-              onPressed: () {
-              },
+            Hero(
+              tag: HeroTags.primaryAction,
+              child: AppButton(
+                text: 'Create Account',
+                onPressed: () {
+                },
+              ),
             ),
             Align(
               alignment: .center,

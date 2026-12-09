@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:men_store/core/constants/hero_tags.dart';
 import 'package:men_store/features/auth/login/views/login_view.dart';
 import 'package:men_store/features/onboarding/models/onboarding_model.dart';
 
@@ -99,7 +100,10 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
                 });
               },
               itemBuilder: (context, index) {
-                return OnboardingPageItem(model: _pages[index]);
+                return OnboardingPageItem(
+                  model: _pages[index],
+                  heroTag: index == 0 ? HeroTags.brandBadge : null,
+                );
               },
             ),
           ),
@@ -128,24 +132,27 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
           // زر التالي / ابدأ الآن
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
-            child: SizedBox(
-              width: double.infinity,
-              height: 54,
-              child: ElevatedButton(
-                onPressed: _onNextPressed,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1E56B5),
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+            child: Hero(
+              tag: HeroTags.primaryAction,
+              child: SizedBox(
+                width: double.infinity,
+                height: 54,
+                child: ElevatedButton(
+                  onPressed: _onNextPressed,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF1E56B5),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
-                ),
-                child: Text(
-                  isLastPage ? 'Start Shopping' : 'Next',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                  child: Text(
+                    isLastPage ? 'Start Shopping' : 'Next',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),

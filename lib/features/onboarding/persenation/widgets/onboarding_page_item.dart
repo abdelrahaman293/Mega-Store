@@ -5,9 +5,13 @@ class OnboardingPageItem extends StatelessWidget {
   const OnboardingPageItem({
     super.key,
     required this.model,
+    this.heroTag,
   });
 
   final OnboardingModel model;
+
+  /// Set on one page only: a tag must be unique within the route.
+  final String? heroTag;
 
   @override
   Widget build(BuildContext context) {
@@ -16,17 +20,23 @@ class OnboardingPageItem extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            height: 160,
-            width: 160,
-            decoration: BoxDecoration(
-              color: const Color(0xFF1E56B5).withOpacity(0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              model.icon,
-              size: 80,
-              color: const Color(0xFF1E56B5),
+          HeroMode(
+            enabled: heroTag != null,
+            child: Hero(
+              tag: heroTag ?? model.title,
+              child: Container(
+                height: 160,
+                width: 160,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1E56B5).withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  model.icon,
+                  size: 80,
+                  color: const Color(0xFF1E56B5),
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 40),
